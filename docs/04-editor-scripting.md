@@ -25,8 +25,9 @@ UnrealEditor-Cmd.exe MyGame.uproject -run=pythonscript -script="C:/MyGame/Script
 
 ## Reaching what Python cannot
 
-The Python API covers properties marked editable; choosers, pose search databases, some struct arrays, Niagara module
-inputs and every graph are out of reach. The kit's editor library fills the gaps:
+The Python API covers properties marked editable; choosers, pose search databases, some struct arrays and Niagara module
+inputs are out of reach. (Graphs are not, since UE 5.8: `unreal.BlueprintGraphEditor` creates and connects nodes, anim
+graphs included. See [05](05-anim-graphs-from-code.md#from-python-ue-58).) The kit's editor library fills the gaps:
 
 ```python
 lib = unreal.OverlayKitEditorLibrary

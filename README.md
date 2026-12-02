@@ -124,7 +124,7 @@ t 0.033 speed 133 | pelvis 0.4 -1.2 96.8 (96.8 over floor) | hand_r 18.1 -32.6 1
 | 02 | [**The overlay recipe**](docs/02-overlay-recipe.md) | Carry pose, body-motion shares, spaces, fingers, second hand, hip drop, moving cycles, stances, breathing |
 | 03 | [**GASP traps**](docs/03-gasp-traps.md) | Choosers, databases, interrupt mode, root offset, the jump, foot placement, speeds |
 | 04 | [Editor scripting in Python](docs/04-editor-scripting.md) | Commandlets, silent failures, reading what Python can't, idempotent setup scripts |
-| 05 | [AnimBlueprint graphs from C++](docs/05-anim-graphs-from-code.md) | `FGraphNodeCreator`, pins, caches, reading C++ members, rebuilding cleanly |
+| 05 | [AnimBlueprint graphs from code](docs/05-anim-graphs-from-code.md) | C++ (`FGraphNodeCreator`) or Python (UE 5.8 `BlueprintGraphEditor`), pins, caches, reading C++ members |
 | 06 | [Testing by filming](docs/06-testing-and-filming.md) | Fixed-step films, per-frame notes, side-by-side with the pack's original, flaky tests |
 | 07 | [Retargeting & clips](docs/07-retargeting-and-clips.md) | IK bones, fingers, clavicles, root motion, montage blend-out, curves |
 | 08 | [Combat notes](docs/08-combat-notes.md) | GAS on a component, prediction, hit-stop, poise, motion warping, hitboxes, creatures |

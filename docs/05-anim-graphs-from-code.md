@@ -1,6 +1,46 @@
-# 05 · AnimBlueprint graphs from C++
+# 05 · AnimBlueprint graphs from code (C++ or Python)
 
-> No script API edits anim graphs. An editor module in C++ can, in about forty lines per node type.
+> Two ways to build an AnimGraph from code: an editor module in **C++** (what the kit does), or, since UE 5.8,
+> **Python** through `unreal.BlueprintGraphEditor`. C++ is typed and language-proof; Python needs no build.
+
+## From Python (UE 5.8)
+
+The engine's `BlueprintEditorLibrary` module exposes graph editing to Python: `unreal.BlueprintGraphEditor` (one per
+graph), `unreal.BlueprintEditorLibrary` (static helpers) and `unreal.BlueprintGraphPin`. It works on AnimGraphs too.
+Tested on 5.8.4, in a commandlet: a Layered Blend Per Bone created in an AnimGraph, its pins listed
+(`BasePose, BlendPoses_0, BlendWeights_0, Pose`) and a cached pose connected into it.
+
+```python
+B, G = unreal.BlueprintEditorLibrary, unreal.BlueprintGraphEditor
+ed = G.get_graph_editor_by_name(anim_blueprint, "AnimGraph")
+names = [str(n) for n in ed.list_available_nodes([])]          # every node the graph's menu offers, "Category|Name"
+layer = ed.create_node_from_name(next(n for n in names if n.startswith("Animation|Blends|")
+                                      and "layered" in n.lower()), unreal.Vector2D(0, 400), [])
+cached = next(n for n in ed.list_all_nodes() if n.get_class().get_name() == "AnimGraphNode_UseCachedPose")
+B.find_output_pin(cached, "Pose").try_create_connection(B.find_input_pin(layer, "BasePose"))
+getter = ed.add_get_member_variable_node("MyWeight")                 # read a member of the parent class
+B.compile_blueprint(anim_blueprint)
+```
+
+Traps found on the way:
+
+- **Node names are the editor's menu names, in the editor's language.** On a Portuguese editor the Layered Blend
+  Per Bone is `Animation|Blends|Mesclagememcamadasporosso`. A script that hard-codes English names breaks on another
+  language: pick nodes by category plus a test, or by the node's class after creating it.
+- Every argument is required, even the empty ones: `list_available_nodes(context_pins)`,
+  `create_node_from_name(name, location, context_pins)`.
+- The menu lists 30,000+ actions; filter on `Animation|` (52 entries on a stock 5.8 editor).
+- A node's own settings live in its `node` struct: read it with `get_editor_property("node")`, change it, write it
+  back (a third-party GASP kit swaps a Sequence Evaluator's clip this way). Only that case has been seen working;
+  `LayerSetup` branch filters were not tried from Python.
+- Hidden pins (a Motion Matching node's `SearchThrottleTime`) need their entry in `show_pin_for_properties` set and
+  the node reconstructed. The same kit does that by re-setting the node's `update_function` with
+  `notify_mode=ALWAYS`.
+
+Use Python for small, local edits to an existing graph (add a variable, wire one pin, swap a clip). Use C++ for a graph
+you build whole and rebuild often: it compiles with the project, it is typed, and it does not depend on menu names.
+
+## From C++
 
 The kit's `BuildOverlayAnimBlueprint` is a complete, compiled, tested example
 ([source](../Plugins/GaspOverlayKit/Source/GaspOverlayKitEditor/Private/OverlayKitEditorLibrary.cpp)). The pattern:

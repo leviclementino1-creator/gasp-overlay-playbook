@@ -1,6 +1,7 @@
 // Editor helpers for Python scripts (unreal.OverlayKitEditorLibrary.*). Each fills a hole the Python API leaves:
 // reading and writing properties Python cannot reach, listing a Blueprint's real variable names, Niagara module
-// values, and assembling AnimBlueprint graphs, which no script API can edit.
+// values, and assembling whole AnimBlueprint graphs in one typed call (UE 5.8's unreal.BlueprintGraphEditor can edit
+// graphs from Python too; see docs/05 for when to use which).
 
 #pragma once
 
