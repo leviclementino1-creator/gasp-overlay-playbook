@@ -1,0 +1,12 @@
+# Unreal build output (if the plugin is built in place)
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+*.sln
+.vs/
+__pycache__/
+*.pyc
+# films and frames made by the tools
+*.mp4
+f_*.png

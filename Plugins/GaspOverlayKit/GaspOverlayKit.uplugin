@@ -1,0 +1,36 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "GASP Overlay Kit",
+	"Description": "A weapon or prop overlay over the Game Animation Sample's motion matching, built from code, without editing GASP. Plus the editor helpers and test tools from the gasp-overlay-playbook guide.",
+	"Category": "Animation",
+	"CreatedBy": "Levi Clementino",
+	"CreatedByURL": "https://github.com/leviclementino1-creator",
+	"DocsURL": "https://github.com/leviclementino1-creator/gasp-overlay-playbook",
+	"EngineVersion": "5.8.0",
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "GaspOverlayKit",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "GaspOverlayKitEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "EnhancedInput",
+			"Enabled": true
+		},
+		{
+			"Name": "Niagara",
+			"Enabled": true
+		}
+	]
+}
